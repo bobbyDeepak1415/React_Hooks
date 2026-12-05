@@ -26,7 +26,7 @@ function NavWrapper(){
   return (
     <div>
 
-    <nav>
+    <nav style={{display:"flex",alignItems:"center",gap:"20px",fontSize:"2rem"}}>
 <Link to='/'>Home</Link>
 <Link to='/store'>Store</Link>
 <Link to='/about'>About</Link>
