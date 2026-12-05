@@ -1,15 +1,21 @@
 import { Link, Outlet, Route, Routes } from 'react-router-dom'
 
-import Home from './splitting/Home'
+// import Home from './splitting/Home'
 import Store from './splitting/Store'
 // import About from './splitting/About'
-import { Suspense } from 'react'
+import React, { Suspense } from 'react'
 
 const About=React.lazy(()=>import('./splitting/About').then((module)=>{
   return {
     default:module.default
   }
 }))
+
+const Home=React.lazy(()=>import('./splitting/Home').then((module)=>(
+  {
+    default:module.default
+  }
+)))
 
 const Demo = () => {
   return (
