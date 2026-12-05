@@ -1,8 +1,9 @@
-import { Route, Routes } from 'react-router-dom'
+import { Link, Outlet, Route, Routes } from 'react-router-dom'
 
 import Home from './splitting/Home'
 import Store from './splitting/Store'
 import About from './splitting/About'
+import { Suspense } from 'react'
 
 const Demo = () => {
   return (
@@ -30,7 +31,7 @@ function NavWrapper(){
 <Link to='/store'>Store</Link>
 <Link to='/about'>About</Link>
     </nav>
-    <Suspense>
+    <Suspense fallback={<p>Loading...</p>}>
       <Outlet/>
     </Suspense>
     </div>
