@@ -1,14 +1,15 @@
-import React from 'react'
 import { Route, Routes } from 'react-router-dom'
+
+import Home from './splitting/Home'
 
 const Demo = () => {
   return (
     <div>
       <Routes>
         <Route path='/' element={<NavWrapper/>}>
-          <Route></Route>
-          <Route></Route>
-          <Route></Route>
+          <Route path='/' element={<Home/>}>Home</Route>
+          <Route path='/' element={<Home/>}>Home</Route>
+          <Route path='/' element={<Home/>}>Home</Route>
         </Route>
       </Routes>
     </div>
