@@ -1,41 +1,33 @@
-import { useEffect, useState } from 'react'
-
-import './Demo.css'
+import React from 'react'
+import { Route, Routes } from 'react-router-dom'
 
 const Demo = () => {
-
-
-  const colors=["green","orange","red"]
-
-
-  const [activeIndex,setActiveIndex]=useState(0)
-
-
-  useEffect(()=>{
-    
-   let timer=setInterval(()=>{
-
-      setActiveIndex(prev=>(prev+1)%colors.length)
-    },1000)
-
-    return ()=>clearInterval(timer)
-
-  },[])
-
-
-
-
   return (
-    <div className='container'>
-
-{colors.map((colour,index)=>{
-const boxColour=activeIndex===index ? colour : "gray"
-  return <div name={colour} key={index} style={{height:"50px",width:"50px",backgroundColor:boxColour}}></div>
-})}
-  
-
+    <div>
+      <Routes>
+        <Route path='/' element={<NavWrapper/>}>
+          <Route></Route>
+          <Route></Route>
+          <Route></Route>
+        </Route>
+      </Routes>
     </div>
   )
 }
 
 export default Demo
+
+
+function NavWrapper(){
+  return (
+    <div>
+
+    <nav>
+
+    </nav>
+    <Suspense>
+      <Outlet/>
+    </Suspense>
+    </div>
+  )
+}
