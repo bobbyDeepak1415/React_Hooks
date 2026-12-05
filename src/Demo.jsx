@@ -1,19 +1,25 @@
 import { Link, Outlet, Route, Routes } from 'react-router-dom'
 
 // import Home from './splitting/Home'
-import Store from './splitting/Store'
+// import {Store} from './splitting/Store'
 // import About from './splitting/About'
 import React, { Suspense } from 'react'
 
-const About=React.lazy(()=>import('./splitting/About').then((module)=>{
+const About=React.lazy(()=>delay(1500).then(()=>import('./splitting/About').then((module)=>{
   return {
     default:module.default
   }
-}))
+})))
 
 const Home=React.lazy(()=>import('./splitting/Home').then((module)=>(
   {
     default:module.default
+  }
+)))
+
+const Store=React.lazy(()=>import("./splitting/Store").then((module)=>(
+   {
+    default:module.Store
   }
 )))
 
@@ -50,4 +56,11 @@ function NavWrapper(){
     </Suspense>
     </div>
   )
+}
+
+
+function delay(timer){
+return new Promise((resolve)=>{
+  setTimeout(resolve,timer)
+})
 }
