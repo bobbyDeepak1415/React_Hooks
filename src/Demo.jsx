@@ -1,9 +1,12 @@
-import React from 'react'
+import React, { useState } from 'react'
 
 const Demo = () => {
+
+  const [count,setCount]=useState(0)
+
   return (
     <div>
-      Hello
+      <button onClick={()=>setCount(c0unt+1)}>Click</button>
     </div>
   )
 }
