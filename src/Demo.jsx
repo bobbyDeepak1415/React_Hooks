@@ -11,8 +11,8 @@ useEffect(()=>{
     console.log("func run")
   },1000)
 
-  // return ()=>setCount(0)
-})
+  return ()=>setCount(0)
+},[])
   
 
   return (
