@@ -1,12 +1,23 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 const Demo = () => {
 
   const [count,setCount]=useState(0)
 
+useEffect(()=>{
+  setInterval(()=>{
+
+    // setCount(count+1)
+  },1000)
+
+  // return ()=>setCount(0)
+})
+  
+
   return (
     <div>
-      <button onClick={()=>setCount(c0unt+1)}>Click</button>
+      <button onClick={()=>setCount(count+1)}>Click</button>
+      <div>{count}</div>
     </div>
   )
 }
