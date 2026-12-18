@@ -7,7 +7,8 @@ const Demo = () => {
 useEffect(()=>{
   setInterval(()=>{
 
-    // setCount(count+1)
+    setCount(count+1)
+    console.log("func run")
   },1000)
 
   // return ()=>setCount(0)
