@@ -18,23 +18,31 @@
 // );
 
 
-console.log("hello")
+// console.log("hello")
 
 
 
 function display(){
-
   let val=0
 
-    val++
-    console.log(val)
+  console.log(val)
+  return function(){
 
+    setTimeout(()=>{
+
+      
+      val++
+      console.log(val)
+    },1000)
+    
+  }
 }
 
 const call1=display()
-// const call2=call1
+const call2=display()
 display()
-call1()
-call1()
+// call1()
+// call1()
+// call1()
 
 // call2()
