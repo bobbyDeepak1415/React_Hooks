@@ -1,29 +1,44 @@
-import React, { useEffect, useState } from 'react'
+import React, { Suspense } from 'react'
 
-const Demo = () => {
+const ProductsPage = () => {
 
-  const [count,setCount]=useState(0)
 
-useEffect(()=>{
-  setInterval(()=>{
-
-    setCount(count+1)
-    console.log("func run")
-  },1000)
-
-  // return ()=>setCount(0)
-},[])
-  
 
   return (
-    <div>
-      <button onClick={()=>{
-          console.log("func run")
-setCount(count+1)
-      }}>Click</button>
-      <div>{count}</div>
-    </div>
+    <main>
+      <Suspense  fallback={<p>Loading products...</p>}>
+<ProductsSection/>
+      </Suspense>
+      
+    <Suspense fallback={<p>Loading reviews...</p>}>
+<ReviewsSection/>
+    </Suspense>
+    </main>
   )
 }
 
-export default Demo
+
+async function ProductsSection() {
+  try{
+
+    const products=await getProducts()
+    return <ProductList products={products}/>
+  } catch(error){
+console.log("failed to fetch",error)
+}
+}
+async function ReviewsSection() {
+  try{
+
+    const reviews=await getReviews()
+    return <ReviewsList reviews={reviews}/>
+  }
+  catch(error){
+
+    console.log("failed to fetch",error)
+  }
+}
+
+
+
+export default ProductsPage
