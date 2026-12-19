@@ -1,4 +1,4 @@
-import React from 'react'
+import React,{memo} from 'react'
 
 const Child = ({count,increment}) => {
 
@@ -14,4 +14,4 @@ const Child = ({count,increment}) => {
   )
 }
 
-export default React.memo(Child)
+export default memo(Child)

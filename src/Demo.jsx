@@ -21,7 +21,7 @@ const Demo = () => {
         setTimeout(()=>{
           console.log("func run")
 setCount(count+1)
-        },3000)
+        },2000)
       }}>Click</button>
       <div>{count}</div>
     </div>
