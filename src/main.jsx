@@ -22,3 +22,29 @@
 
 
 
+let employee={
+  name:"Bobby",
+  age:30,
+  active:true,
+  print(){
+  console.log(this.name+" "+this.age)
+  }
+
+
+}
+
+
+let employee2={
+  name:"Deepak",
+  age:40,
+  active:true,
+  
+
+
+}
+
+employee.print.call(employee2)
+
+
+
+
