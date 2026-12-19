@@ -26,8 +26,8 @@ let employee={
   name:"Bobby",
   age:30,
   active:true,
-  print(){
-  console.log(this.name+" "+this.age)
+  print(city){
+  console.log(this.name+" "+this.age+" "+city)
   }
 
 
@@ -43,7 +43,7 @@ let employee2={
 
 }
 
-employee.print.call(employee2)
+employee.print.apply(employee2,["ongole"])
 
 
 
